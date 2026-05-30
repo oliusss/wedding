@@ -1,355 +1,526 @@
-<div class="wedding-page">
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <audio id="bgMusic" autoplay loop>
-    <source src="https://cdn.pixabay.com/download/audio/2023/07/06/audio_124bfa563e.mp3?filename=romantic-background-152102.mp3" type="audio/mpeg">
-  </audio>
+<title>Оля & Бахруз — 08.09.2026</title>
 
-  <div class="music-button" onclick="toggleMusic()">
-    ♫
-  </div>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <div class="left">
-    <div class="date">08 | 09</div>
-
-    <h1>
-      ОЛЯ<br>
-      <span>и</span><br>
-      БАХРУЗ
-    </h1>
-
-    <div class="invite-text fade-up">
-      <h2>Мы женимся!</h2>
-
-      <p>
-        И будем счастливы разделить этот день
-        с нашими близкими.
-      </p>
-    </div>
-
-    <div class="timer fade-up">
-      <h3>До нашей свадьбы</h3>
-
-      <div id="countdown">
-        <div><span id="days">00</span><small>дней</small></div>
-        <div><span id="hours">00</span><small>часов</small></div>
-        <div><span id="minutes">00</span><small>минут</small></div>
-        <div><span id="seconds">00</span><small>секунд</small></div>
-      </div>
-    </div>
-
-    <div class="message fade-up">
-      <h3>Мы будем рады видеть вас!</h3>
-
-      <p>
-        Этот день будет наполнен любовью,
-        тёплыми словами,
-        искренними улыбками
-        и незабываемыми моментами.
-      </p>
-
-      <p class="signature">
-        С любовью,<br>
-        Оля и Бахруз
-      </p>
-    </div>
-
-    <div class="wish fade-up">
-      <h3>Пожелание</h3>
-
-      <p>
-        Будем рады, если вы принесёте
-        по одному цветку,
-        который ассоциируется с нами.
-      </p>
-    </div>
-  </div>
-
-  <div class="right">
-
-    <div class="program fade-up">
-      <h2>Программа дня</h2>
-
-      <div class="event">
-        <div class="time">15:00</div>
-
-        <h3>Бракосочетание</h3>
-
-        <p>
-          Грибоедовский ЗАГС<br>
-          Малый Харитоньевский переулок, 10с1
-        </p>
-
-        <a target="_blank"
-          href="https://yandex.ru/maps/?text=Малый%20Харитоньевский%20переулок%2010с1">
-          Открыть карту
-        </a>
-      </div>
-
-      <div class="event">
-        <div class="time">16:30</div>
-
-        <h3>Праздничный ужин</h3>
-
-        <p>
-          Grand Cafe 12<br>
-          Гоголевский бульвар, 6с1
-        </p>
-
-        <a target="_blank"
-          href="https://yandex.ru/maps/?text=Гоголевский%20бульвар%206с1">
-          Открыть карту
-        </a>
-      </div>
-
-    </div>
-
-    <div class="dress fade-up">
-      <h3>Дресс-код</h3>
-
-      <p>
-        Дресс-кода нет.<br>
-        Приходите в чём вам комфортно!
-      </p>
-    </div>
-
-  </div>
-</div>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Great+Vibes&display=swap');
-
-body {
-  margin: 0;
-  background: #f8f4ef;
-  font-family: 'Cormorant Garamond', serif;
-  color: #2d2d2d;
+:root{
+    --bg:#f8f4ef;
+    --accent:#8c2f39;
+    --text:#2d2525;
+    --line:#e7dbd5;
 }
 
-.wedding-page {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  min-height: 100vh;
-  max-width: 1500px;
-  margin: auto;
-  background: #fcfaf7;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+}
+
+h1,h2,h3{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:400;
+}
+
+.page{
+    max-width:1500px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    min-height:100vh;
 }
 
 .left,
-.right {
-  padding: 70px;
-  position: relative;
+.right{
+    padding:70px;
 }
 
-.right {
-  border-left: 1px solid #e6d7cf;
+.right{
+    border-left:1px solid var(--line);
 }
 
-.date {
-  color: #8f1d1d;
-  font-size: 44px;
-  margin-bottom: 60px;
-  letter-spacing: 4px;
+.date{
+    color:var(--accent);
+    letter-spacing:5px;
+    font-size:26px;
+    margin-bottom:50px;
 }
 
-h1 {
-  font-size: 110px;
-  line-height: 0.9;
-  font-weight: 300;
-  margin: 0 0 50px;
+.hero-name{
+    line-height:0.9;
+    margin-bottom:60px;
 }
 
-h1 span {
-  color: #8f1d1d;
-  font-family: 'Great Vibes', cursive;
-  font-size: 70px;
+.hero-name .top{
+    font-size:110px;
 }
 
-.invite-text h2,
-.timer h3,
-.message h3,
-.wish h3,
-.program h2,
-.dress h3 {
-  color: #8f1d1d;
-  letter-spacing: 2px;
-  text-transform: uppercase;
+.hero-name .amp{
+    color:var(--accent);
+    font-size:70px;
+    margin:10px 0;
 }
 
-.invite-text,
-.timer,
-.message,
-.wish,
-.program,
-.dress {
-  margin-top: 80px;
+.hero-name .bottom{
+    font-size:110px;
 }
 
-p {
-  font-size: 26px;
-  line-height: 1.6;
+.section{
+    margin-top:70px;
 }
 
-.signature {
-  font-family: 'Great Vibes', cursive;
-  font-size: 48px;
-  margin-top: 40px;
+.section-title{
+    color:var(--accent);
+    text-transform:uppercase;
+    letter-spacing:3px;
+    font-size:15px;
+    margin-bottom:20px;
 }
 
-#countdown {
-  display: flex;
-  gap: 35px;
-  margin-top: 30px;
+.invitation-text{
+    font-size:22px;
+    line-height:1.8;
+    max-width:650px;
 }
 
-#countdown div {
-  text-align: center;
+.timer{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-top:20px;
 }
 
-#countdown span {
-  display: block;
-  font-size: 54px;
-  color: #8f1d1d;
+.timer-box{
+    min-width:120px;
 }
 
-#countdown small {
-  font-size: 18px;
-  text-transform: uppercase;
+.timer-number{
+    font-family:'Cormorant Garamond',serif;
+    color:var(--accent);
+    font-size:64px;
+    line-height:1;
 }
 
-.event {
-  margin-top: 80px;
+.timer-label{
+    text-transform:uppercase;
+    letter-spacing:2px;
+    font-size:12px;
 }
 
-.time {
-  font-size: 54px;
-  color: #8f1d1d;
-  margin-bottom: 15px;
+.event{
+    margin-bottom:50px;
 }
 
-.event a {
-  display: inline-block;
-  margin-top: 25px;
-  padding: 14px 30px;
-  border: 1px solid #8f1d1d;
-  color: #8f1d1d;
-  text-decoration: none;
-  transition: .3s;
+.event-time{
+    color:var(--accent);
+    font-family:'Cormorant Garamond',serif;
+    font-size:52px;
 }
 
-.event a:hover {
-  background: #8f1d1d;
-  color: white;
+.event-title{
+    font-size:32px;
+    margin-top:5px;
+    margin-bottom:10px;
 }
 
-.music-button {
-  position: fixed;
-  top: 30px;
-  right: 30px;
-  width: 70px;
-  height: 70px;
-  border-radius: 100%;
-  background: white;
-  border: 1px solid #8f1d1d;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 30px;
-  cursor: pointer;
-  z-index: 999;
+.event-address{
+    font-size:18px;
+    line-height:1.7;
 }
 
-.fade-up {
-  opacity: 0;
-  transform: translateY(40px);
-  animation: fadeUp 1s forwards;
+.btn{
+    display:inline-block;
+    margin-top:18px;
+    padding:10px 18px;
+    border:1px solid var(--accent);
+    color:var(--accent);
+    text-decoration:none;
+    border-radius:30px;
+    transition:.3s;
+    font-size:14px;
 }
 
-.fade-up:nth-child(2) { animation-delay: .2s; }
-.fade-up:nth-child(3) { animation-delay: .4s; }
-.fade-up:nth-child(4) { animation-delay: .6s; }
-
-@keyframes fadeUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.btn:hover{
+    background:var(--accent);
+    color:white;
 }
 
-@media(max-width: 980px) {
+.small-buttons{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
 
-  .wedding-page {
-    grid-template-columns: 1fr;
-  }
+.music-btn{
+    position:fixed;
+    right:30px;
+    top:30px;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    border:1px solid var(--accent);
+    background:white;
+    color:var(--accent);
+    cursor:pointer;
+    z-index:999;
+    font-size:24px;
+}
 
-  .right {
-    border-left: none;
-    border-top: 1px solid #e6d7cf;
-  }
+.footer-love{
+    margin-top:80px;
+    text-align:center;
+    padding-bottom:80px;
+}
 
-  .left,
-  .right {
-    padding: 40px;
-  }
+.footer-love h2{
+    font-size:60px;
+}
 
-  h1 {
-    font-size: 72px;
-  }
+.footer-love p{
+    margin-top:20px;
+    font-size:22px;
+}
 
-  p {
-    font-size: 22px;
-  }
+.reveal{
+    opacity:0;
+    transform:translateY(30px);
+    transition:all .8s ease;
+}
 
-  #countdown {
-    gap: 15px;
-    flex-wrap: wrap;
-  }
+.reveal.active{
+    opacity:1;
+    transform:translateY(0);
+}
 
-  #countdown span {
-    font-size: 38px;
-  }
+@media(max-width:980px){
+
+    .page{
+        grid-template-columns:1fr;
+    }
+
+    .right{
+        border-left:none;
+        border-top:1px solid var(--line);
+    }
+
+    .left,
+    .right{
+        padding:40px 30px;
+    }
+
+    .hero-name .top,
+    .hero-name .bottom{
+        font-size:72px;
+    }
+
+    .hero-name .amp{
+        font-size:54px;
+    }
+
+    .timer-number{
+        font-size:42px;
+    }
+
+    .event-time{
+        font-size:42px;
+    }
+
+    .footer-love h2{
+        font-size:42px;
+    }
 
 }
 
 </style>
+</head>
+<body>
+
+<button class="music-btn" id="musicButton">
+♫
+</button>
+
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="page">
+
+<div class="left">
+
+    <div class="date">
+        08 | 09 | 2026
+    </div>
+
+    <div class="hero-name">
+        <div class="top">Оля</div>
+        <div class="amp">&</div>
+        <div class="bottom">Бахруз</div>
+    </div>
+
+    <div class="section reveal">
+
+        <div class="section-title">
+            До нашей свадьбы
+        </div>
+
+        <div class="timer" id="countdown">
+
+            <div class="timer-box">
+                <div class="timer-number" id="days">0</div>
+                <div class="timer-label">дней</div>
+            </div>
+
+            <div class="timer-box">
+                <div class="timer-number" id="hours">0</div>
+                <div class="timer-label">часов</div>
+            </div>
+
+            <div class="timer-box">
+                <div class="timer-number" id="minutes">0</div>
+                <div class="timer-label">минут</div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="section reveal">
+
+        <div class="section-title">
+            Мы женимся
+        </div>
+
+        <div class="invitation-text">
+
+            Совсем скоро мы станем семьёй.
+
+            <br><br>
+
+            В этот особенный день нам хочется собрать рядом самых дорогих людей и разделить с ними наше счастье.
+
+            <br><br>
+
+            Будем рады провести этот день вместе с вами — наполнить его тёплыми встречами, улыбками, объятиями и воспоминаниями, которые останутся с нами на всю жизнь.
+
+        </div>
+
+    </div>
+
+    <div class="section reveal">
+
+        <div class="section-title">
+            Небольшое пожелание
+        </div>
+
+        <div class="invitation-text">
+
+            Вместо больших букетов мы будем рады одному цветку, который ассоциируется у вас с нашей парой.
+
+            <br><br>
+
+            Вместе они соберутся в особенный букет воспоминаний этого дня.
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="right">
+
+    <div class="section reveal">
+
+        <div class="section-title">
+            Программа дня
+        </div>
+
+        <div class="event">
+
+            <div class="event-time">
+                15:00
+            </div>
+
+            <div class="event-title">
+                Грибоедовский ЗАГС
+            </div>
+
+            <div class="event-address">
+                Малый Харитоньевский переулок, 10с1
+            </div>
+
+            <a class="btn"
+               target="_blank"
+               href="https://yandex.ru/maps/?text=Малый%20Харитоньевский%20переулок%2010с1">
+                Открыть карту
+            </a>
+
+        </div>
+
+        <div class="event">
+
+            <div class="event-time">
+                16:30
+            </div>
+
+            <div class="event-title">
+                Grand Cafe 12
+            </div>
+
+            <div class="event-address">
+                Гоголевский бульвар, 6с1
+            </div>
+
+            <a class="btn"
+               target="_blank"
+               href="https://yandex.ru/maps/?text=Гоголевский%20бульвар%206с1">
+                Открыть карту
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="section reveal">
+
+        <div class="section-title">
+            Как добраться
+        </div>
+
+        <div class="small-buttons">
+
+            <a class="btn"
+               target="_blank"
+               href="https://yandex.ru/maps/?text=Малый%20Харитоньевский%20переулок%2010с1">
+                ЗАГС
+            </a>
+
+            <a class="btn"
+               target="_blank"
+               href="https://yandex.ru/maps/?text=Гоголевский%20бульвар%206с1">
+                Ресторан
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="section reveal">
+
+        <div class="section-title">
+            Дресс-код
+        </div>
+
+        <div class="invitation-text">
+            Дресс-кода нет.
+
+            <br><br>
+
+            Приходите в том, в чём вам будет комфортно и приятно провести этот день вместе с нами.
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+<div class="footer-love reveal">
+
+    <h2>До встречи 8 сентября 2026</h2>
+
+    <p>
+        С любовью,<br>
+        Оля и Бахруз
+    </p>
+
+</div>
 
 <script>
 
-const weddingDate = new Date("September 8, 2026 15:00:00").getTime();
+const weddingDate = new Date("2026-09-08T15:00:00+03:00");
 
-setInterval(() => {
+function updateCountdown(){
 
-  const now = new Date().getTime();
-  const distance = weddingDate - now;
+    const now = new Date();
+    const distance = weddingDate - now;
 
-  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
 
-  document.getElementById("days").innerHTML = days;
-  document.getElementById("hours").innerHTML = hours;
-  document.getElementById("minutes").innerHTML = minutes;
-  document.getElementById("seconds").innerHTML = seconds;
+    const hours = Math.floor(
+        (distance % (1000 * 60 * 60 * 24))
+        / (1000 * 60 * 60)
+    );
 
-}, 1000);
+    const minutes = Math.floor(
+        (distance % (1000 * 60 * 60))
+        / (1000 * 60)
+    );
+
+    document.getElementById('days').textContent = days;
+    document.getElementById('hours').textContent = hours;
+    document.getElementById('minutes').textContent = minutes;
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
 
 const music = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicButton');
 
-function toggleMusic() {
+musicBtn.addEventListener('click', () => {
 
-  if (music.paused) {
-    music.play();
-  } else {
-    music.pause();
-  }
+    if(music.paused){
+        music.play();
+        musicBtn.style.background='#8c2f39';
+        musicBtn.style.color='white';
+    }else{
+        music.pause();
+        musicBtn.style.background='white';
+        musicBtn.style.color='#8c2f39';
+    }
+
+});
+
+const reveals = document.querySelectorAll('.reveal');
+
+function revealOnScroll(){
+
+    reveals.forEach(el => {
+
+        const top = el.getBoundingClientRect().top;
+
+        if(top < window.innerHeight - 100){
+            el.classList.add('active');
+        }
+
+    });
 
 }
 
-window.onload = () => {
-  music.volume = 0.4;
-
-  music.play().catch(() => {});
-}
+window.addEventListener('scroll', revealOnScroll);
+revealOnScroll();
 
 </script>
+
+</body>
+</html>
